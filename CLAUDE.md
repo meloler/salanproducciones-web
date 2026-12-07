@@ -79,7 +79,8 @@ Antes de generar HTML, lee siempre:
 ## Reglas SEO obligatorias en toda landing
 
 - `<link rel="canonical">` apuntando a sí misma
-- Schema.org `@type: MusicEvent` (no `Event`) con `offers`, `performer`, `organizer`
+- Schema.org `@type: MusicEvent` (no `Event`) con `description`, `eventStatus`, `startDate`, `endDate` (si no hay hora de fin publicada, usar duración estándar del espectáculo, p. ej. `+2h` o `+1h30m`), `performer`, `organizer`
+- **Regla de `offers` y `validFrom`**: incluir `offers` solo cuando el concierto tiene entradas a la venta con URL; al publicarlo con la URL de venta, incluir siempre `url`, `price`, `priceCurrency: "EUR"`, `availability: "https://schema.org/InStock"` y **`validFrom` con la fecha/hora ISO-8601 del momento de publicación** (no poner `validFrom` en conciertos sin venta activa). Verificado automáticamente por `python tools/check_seo.py`.
 - UTMs en todos los CTAs: `?utm_source=landing&utm_medium=web&utm_campaign=<slug>`
 - Meta description única por página
 - H1 único: "{Artista} en {Ciudad}" (no solo el nombre del artista)
