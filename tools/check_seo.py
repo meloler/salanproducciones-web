@@ -23,7 +23,24 @@ for url in urls:
  title=re.findall('<title>(.*?)</title>',s,re.S);assert len(title)==1 and title[0],url
  lang=next(a['lang'] for t,a in page.tags if t=='html');titles[(lang,title[0])].append(url)
  assert not any(t=='meta' and a.get('name')=='robots' and 'noindex' in a.get('content','') for t,a in page.tags),url
- for data in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):json.loads(data)
+ for data in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+  def check_events(node):
+   if isinstance(node,list):
+    for item in node:check_events(item)
+   elif isinstance(node,dict):
+    t=node.get('@type');ts=t if isinstance(t,list) else [t]
+    if any(isinstance(k,str) and 'Event' in k for k in ts):
+     for field in ('name','description','startDate','endDate','eventStatus'):
+      assert node.get(field),(url,node.get('name'),f'missing {field}')
+     offers=node.get('offers')
+     offers=offers if isinstance(offers,list) else ([offers] if isinstance(offers,dict) else [])
+     for off in offers:
+      if isinstance(off,dict) and off.get('url'):
+       for of in ('price','priceCurrency','availability','validFrom'):
+        assert off.get(of) not in (None,''),(url,node.get('name'),f'missing offers.{of}')
+    for v in node.values():
+     if isinstance(v,(dict,list)):check_events(v)
+  check_events(json.loads(data))
 for url,page in pages.items():
  for t,a in page.tags:
   if t=='link' and a.get('rel')=='alternate':
