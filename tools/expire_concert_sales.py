@@ -31,7 +31,9 @@ def events(value):
         for item in value:
             yield from events(item)
     elif isinstance(value, dict):
-        if value.get('@type') in EVENT_TYPES:
+        types = value.get('@type')
+        types = types if isinstance(types, list) else [types]
+        if any(event_type in EVENT_TYPES for event_type in types):
             yield value
         for key in ('@graph', 'itemListElement', 'item', 'subEvent'):
             if key in value:

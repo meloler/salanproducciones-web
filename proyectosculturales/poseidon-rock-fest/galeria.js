@@ -15,7 +15,8 @@
     image.src = links[index].href;
     image.alt = thumbnail.alt;
     caption.textContent = thumbnail.alt;
-    count.textContent = `Fotografía ${index + 1} de ${links.length}`;
+    const counter = count.dataset.template || 'Fotografía {index} de {total}';
+    count.textContent = counter.replace('{index}', index + 1).replace('{total}', links.length);
   }
   links.forEach((link, position) => link.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

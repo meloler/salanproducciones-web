@@ -351,5 +351,22 @@
     "linkBuy": "https://tickety.es/event/mala-gestion-en-gran-canaria-haremos-lo-que-podamos-tour?utm_source=landing&utm_medium=web&utm_campaign=mala-gestion-gran-canaria-03-04-2027",
     "buyAria": "Buy tickets — Mala Gestión in Las Palmas de Gran Canaria",
     "buttonLabel": "Buy tickets"
+  },
+  {
+    "id": "poseidon-rock-fest-telde-12-06-2027",
+    "status": "upcoming",
+    "dateISO": "2027-06-12",
+    "dateDisplay": "12 June 2027",
+    "title": "Poseidón Rock Fest 2027",
+    "subtitle": "Tyketto · First band announced",
+    "venue": "Auditorio Parque San Juan · Telde",
+    "city": "Telde",
+    "badge": "Festival · Gran Canaria",
+    "price": "Early ticket · €38.15",
+    "image": "/conciertos/2027/poseidon-rock-fest-telde-12-06-2027/poster.webp",
+    "linkInfo": "/en/concerts/2027/poseidon-rock-fest-telde-12-06-2027/",
+    "linkBuy": "https://tickety.es/event/poseidon-rock-fest-2027?utm_source=cartelera&utm_medium=web&utm_campaign=poseidon-rock-fest-telde-12-06-2027",
+    "buyAria": "Buy tickets · Poseidón Rock Fest 2027",
+    "buttonLabel": "Buy tickets"
   }
 ]
