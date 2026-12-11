@@ -11,7 +11,6 @@
 
 .poseidon-2027 .festival-hero {
   background: radial-gradient(ellipse at 30% 5%, #6b1a16, #260e0e 54%, #100b0b 87%);
-  border-bottom: 1px solid var(--festival-border);
   padding-block: 34px 56px;
 }
 
@@ -27,10 +26,11 @@
 .poseidon-2027 .poseidon-kicker { color: var(--festival-accent); margin: 0 0 12px; }
 .festival-brand { margin: 0; }
 .festival-brand img { display: block; width: min(100%, 610px); height: auto; }
-.festival-hero h2 {
-  margin: 15px 0 8px;
-  font-size: clamp(2.4rem, 5vw, 4.35rem);
-  letter-spacing: -.025em;
+.festival-hero .festival-artist { margin: 4px 0; }
+.festival-artist img {
+  display: block;
+  width: clamp(154px, 39vw, 216px);
+  height: auto;
 }
 .festival-lineup,
 .festival-intro { color: var(--festival-quiet); max-width: 62ch; }
@@ -66,7 +66,6 @@
 }
 
 .festival-section { padding-block: clamp(42px, 7vw, 82px); }
-.festival-section + .festival-section { border-top: 1px solid var(--festival-border); }
 .festival-section h2 { margin: 0 0 18px; }
 .festival-copy p { margin: 0 0 14px; color: var(--festival-quiet); max-width: 70ch; }
 .festival-copy a, .festival-secondary {
