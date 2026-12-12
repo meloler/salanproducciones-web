@@ -252,8 +252,9 @@
     "price": "",
     "image": "/conciertos/2027/acantha-lang-lanzarote-21-01-2027/poster.webp",
     "linkInfo": "/conciertos/2027/acantha-lang-lanzarote-21-01-2027/",
-    "disabled": true,
-    "buttonLabel": "Entradas próximamente"
+    "linkBuy": "https://culturalanzarote.sacatuentrada.es/es/entradas/acantha-lang-26/2027-01-21?utm_source=landing&utm_medium=web&utm_campaign=acantha-lang-lanzarote-21-01-2027",
+    "buyAria": "Comprar entradas Acantha Lang — Lanzarote",
+    "buttonLabel": "Comprar"
   },
   {
     "id": "acantha-lang-las-palmas-22-01-2027",
