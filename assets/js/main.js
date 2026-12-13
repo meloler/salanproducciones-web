@@ -517,6 +517,22 @@
 
                 return feedUrl.href;
               };
+              const ticketMetadata = new Map(Array.from(container.querySelectorAll('a[data-salan-ticket][href]'), link => [link.dataset.salanTicket, link]));
+              const comparableTicket = href => {
+                const url = new URL(href);
+                for (const key of [...url.searchParams.keys()]) if (key.startsWith('utm_')) url.searchParams.delete(key);
+                url.searchParams.sort();
+                url.hash = '';
+                return url.href;
+              };
+              const ticketAttrs = (concert, href) => {
+                const known = ticketMetadata.get(concert.id);
+                if (!known || known.dataset.salanDate !== concert.dateISO || comparableTicket(known.href) !== comparableTicket(href)) return '';
+                return ['ticket', 'date', 'artist', 'city', 'location'].map(key => {
+                  const value = known.getAttribute(`data-salan-${key}`);
+                  return ` data-salan-${key}="${escapeHtml(value || '')}"`;
+                }).join('');
+              };
               let html = '';
               upcoming.forEach(c => {
                 const infoUrl = c.linkInfo ? new URL(c.linkInfo, window.location.href) : null;
@@ -524,7 +540,7 @@
                 const hasSeparateTicket = !!ticketUrl && (!infoUrl || ticketUrl.origin !== infoUrl.origin || ticketUrl.pathname !== infoUrl.pathname);
                 const ticketLink = c.disabled || !hasSeparateTicket ? '' : ticketLinkFor(c);
                 const buttonHtml = ticketLink
-                  ? `<a href="${escapeHtml(ticketLink)}" class="btn btn-primary concert-card-ticket" data-analytics-event-id="${escapeHtml(c.id)}" data-analytics-city="${escapeHtml(c.city || '')}" data-analytics-location="concert_card" ${c.linkBuy.startsWith("/") ? "" : 'target="_blank" rel="noopener"'} aria-label="${escapeHtml(c.buyAria)}">${escapeHtml(t.buy)}</a>`
+                  ? `<a href="${escapeHtml(ticketLink)}" class="btn btn-primary concert-card-ticket" data-analytics-event-id="${escapeHtml(c.id)}" data-analytics-city="${escapeHtml(c.city || '')}" data-analytics-location="concert_card"${ticketAttrs(c, ticketLink)} ${c.linkBuy.startsWith("/") ? "" : 'target="_blank" rel="noopener"'} aria-label="${escapeHtml(c.buyAria)}">${escapeHtml(t.buy)}</a>`
                   : (c.disabled || !c.linkBuy) && c.buttonLabel ? `<span class="concert-card-status">${escapeHtml(c.buttonLabel)}</span>` : '';
                 const titleHtml = c.subtitle
                   ? `${c.title}<br><small style="font-size:.75em;color:var(--muted)">${c.subtitle}</small>`
