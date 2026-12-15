@@ -134,6 +134,26 @@
       "source": "/event_listing-sitemap.xml",
       "destination": "/sitemap.xml",
       "permanent": true
+    },
+    {
+      "source": "/conciertos{/}?",
+      "destination": "/proximos-conciertos/",
+      "permanent": true
+    },
+    {
+      "source": "/poseidon-rock{/}?",
+      "destination": "/conciertos/2027/poseidon-rock-fest-telde-12-06-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/poseidon-rock-{/}?",
+      "destination": "/conciertos/2027/poseidon-rock-fest-telde-12-06-2027/",
+      "permanent": true
+    },
+    {
+      "source": "/womex-2026-las-palmas-de-gran-canaria{/}?",
+      "destination": "/proyectosculturales/womex/",
+      "permanent": true
     }
   ],
   "headers": [

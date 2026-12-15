@@ -17,17 +17,27 @@
   const toggle = document.querySelector('.nav-toggle');
   const mobileMenu = document.querySelector('.nav-mobile');
   if (toggle && mobileMenu) {
+    const closeMobileMenu = (restoreFocus) => {
+      if (!toggle.classList.contains('open')) return;
+      toggle.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) toggle.focus();
+    };
     toggle.addEventListener('click', () => {
       const open = toggle.classList.toggle('open');
       mobileMenu.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-expanded', String(open));
     });
     // Close on link click
     mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        toggle.classList.remove('open');
-        mobileMenu.classList.remove('open');
-      });
+      a.addEventListener('click', () => closeMobileMenu(false));
+    });
+    // Close on Escape key (accessibility)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.classList.contains('open')) {
+        closeMobileMenu(true);
+      }
     });
   }
 
@@ -549,7 +559,11 @@
                 const badgeHtml = c.badge ? `<span class="concert-card-badge">${c.badge}</span>` : '';
 
                 const cardLinkLabel = `${stripHtml(c.title)} · ${c.city || stripHtml(c.badge) || stripHtml(c.venue)}`;
-                const infoHtml = `<a class="btn concert-card-info" href="${escapeHtml(c.linkInfo)}" aria-label="+ info: ${escapeHtml(cardLinkLabel)}">+ info</a>`;
+                const isAndrewTour = c.id === 'andrew-collins-trio-gira-espana-2027';
+                const infoText = isAndrewTour
+                  ? ({ es: 'Ver 5 fechas', en: 'See 5 dates', de: '5 Termine ansehen' }[lang] || 'Ver 5 fechas')
+                  : '+ info';
+                const infoHtml = `<a class="btn concert-card-info" href="${escapeHtml(c.linkInfo)}" aria-label="${escapeHtml(infoText)}: ${escapeHtml(cardLinkLabel)}">${escapeHtml(infoText)}</a>`;
                 html += `
                   <article class="concert-card reveal" data-event-id="${escapeHtml(c.id)}">
                     <div class="concert-card-img">
@@ -684,5 +698,180 @@
       })
       .catch(err => console.error('Error loading concerts:', err));
   }
+
+  /* --- Accessibility: Skip-to-content link --- */
+  (function () {
+    const mainEl = document.querySelector('main');
+    if (!mainEl || document.querySelector('.skip-to-content')) return;
+    if (!mainEl.id) mainEl.id = 'main-content';
+    const skip = document.createElement('a');
+    skip.className = 'skip-to-content';
+    skip.href = '#' + mainEl.id;
+    skip.textContent = { es: 'Saltar al contenido', en: 'Skip to content', de: 'Zum Inhalt springen' }[lang] || 'Saltar al contenido';
+    document.body.insertBefore(skip, document.body.firstChild);
+  })();
+
+  /* --- Agenda & Homepage island/city filters --- */
+  (function () {
+    const grid = document.getElementById('upcoming-grid') || document.getElementById('agenda-grid');
+    if (!grid || grid.previousElementSibling?.classList.contains('agenda-filters')) return;
+    const filterDefs = [
+      { key: 'all', label: { es: 'Todos', en: 'All', de: 'Alle' }[lang] || 'Todos', test: () => true },
+      { key: 'gc', label: 'Gran Canaria', test: txt => /gran canaria|las palmas|telde|cicca|alboroto|alfredo kraus|parque san juan/i.test(txt) },
+      { key: 'tf', label: { es: 'Tenerife', en: 'Tenerife', de: 'Teneriffa' }[lang] || 'Tenerife', test: txt => /tenerife|teneriffa|sauzal|laguna|aguere/i.test(txt) },
+      { key: 'lz', label: 'Lanzarote', test: txt => /lanzarote|arrecife|almac[eé]n/i.test(txt) },
+      { key: 'peninsula', label: { es: 'Madrid y Barcelona', en: 'Madrid & Barcelona', de: 'Madrid & Barcelona' }[lang] || 'Madrid y Barcelona', test: txt => /madrid|barcelona/i.test(txt) }
+    ];
+
+    function buildFilters() {
+      const cards = Array.from(grid.querySelectorAll('.concert-card'));
+      if (cards.length < 3) return;
+      const texts = cards.map(c => c.innerText || '');
+      const activeDefs = filterDefs.filter(d => d.key === 'all' || texts.some(txt => d.test(txt)));
+      if (activeDefs.length <= 2) return;
+
+      const bar = document.createElement('div');
+      bar.className = 'agenda-filters';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', { es: 'Filtrar conciertos por isla o ciudad', en: 'Filter concerts by island or city', de: 'Konzerte nach Insel oder Stadt filtern' }[lang]);
+
+      activeDefs.forEach((def, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'agenda-filter-btn' + (idx === 0 ? ' active' : '');
+        btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+        btn.textContent = def.label;
+        btn.addEventListener('click', () => {
+          bar.querySelectorAll('.agenda-filter-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          Array.from(grid.querySelectorAll('.concert-card')).forEach(card => {
+            const match = def.test(card.innerText || '');
+            card.style.display = match ? '' : 'none';
+            if (match) card.classList.add('visible');
+          });
+        });
+        bar.appendChild(btn);
+      });
+      grid.parentNode.insertBefore(bar, grid);
+    }
+
+    buildFilters();
+  })();
+
+  /* --- Event pages: explicit ticket provider + new-tab hint + smart sticky CTA --- */
+  (function () {
+    const primaryCta = document.querySelector('a[data-salan-ticket][data-salan-location="event_page"]');
+    if (!primaryCta) return;
+
+    const providerLabels = {
+      'tickety.es': 'Tickety',
+      'tomaticket.es': 'TomaTicket',
+      'tureservaonline.es': 'TuReservaOnline',
+      'auditorioalfredokraus.es': 'Auditorio Alfredo Kraus',
+      'ticketandroll.com': 'TicketAndRoll',
+      'aclamclub.cat': 'Aclam Club',
+      'culturalanzarote.sacatuentrada.es': 'Cultura Lanzarote'
+    };
+
+    let sellerName = '';
+    try {
+      const host = new URL(primaryCta.href, location.href).hostname.toLowerCase().replace(/^www\./, '');
+      sellerName = providerLabels[host] || '';
+    } catch (_) {}
+
+    if (sellerName) {
+      const buyWithProvider = {
+        es: `Comprar en ${sellerName}`,
+        en: `Buy on ${sellerName}`,
+        de: `Tickets auf ${sellerName}`
+      }[lang] || `Comprar en ${sellerName}`;
+      primaryCta.textContent = buyWithProvider;
+    }
+
+    const ctaGroup = primaryCta.closest('.cta-group');
+    if (ctaGroup && primaryCta.target === '_blank' && !ctaGroup.nextElementSibling?.classList.contains('cta-external-note')) {
+      const note = document.createElement('p');
+      note.className = 'cta-external-note';
+      note.textContent = {
+        es: sellerName ? `Se abre ${sellerName} en otra pestaña.` : 'Se abre la web de venta en otra pestaña.',
+        en: sellerName ? `Opens ${sellerName} in a new tab.` : 'Opens ticket seller in a new tab.',
+        de: sellerName ? `Öffnet ${sellerName} in einem neuen Tab.` : 'Öffnet den Ticketshop in einem neuen Tab.'
+      }[lang];
+      ctaGroup.insertAdjacentElement('afterend', note);
+    }
+
+    // Build smart sticky buy bar for mobile
+    const titleText = (document.querySelector('h1.event-title')?.textContent || primaryCta.dataset.salanArtist || '').trim();
+    const priceItem = Array.from(document.querySelectorAll('.info-item')).find(el =>
+      /entrada|ticket|precio|price/i.test(el.querySelector('.info-label')?.textContent || '')
+    );
+    const priceText = (priceItem?.querySelector('.info-value')?.textContent || '').trim();
+
+    const bar = document.createElement('div');
+    bar.className = 'sticky-ticket-bar';
+    bar.setAttribute('aria-label', { es: 'Compra rápida de entradas', en: 'Quick ticket purchase', de: 'Schnellkauf Tickets' }[lang]);
+
+    const meta = document.createElement('div');
+    meta.className = 'sticky-ticket-bar__meta';
+    const titleEl = document.createElement('span');
+    titleEl.className = 'sticky-ticket-bar__title';
+    titleEl.textContent = titleText;
+    meta.appendChild(titleEl);
+    if (priceText) {
+      const priceEl = document.createElement('span');
+      priceEl.className = 'sticky-ticket-bar__price';
+      priceEl.textContent = priceText;
+      meta.appendChild(priceEl);
+    }
+
+    const stickyLink = document.createElement('a');
+    stickyLink.className = 'sticky-ticket-bar__cta';
+    stickyLink.href = primaryCta.href;
+    if (primaryCta.target) stickyLink.target = primaryCta.target;
+    if (primaryCta.rel) stickyLink.rel = primaryCta.rel;
+    ['ticket', 'date', 'artist', 'city'].forEach(k => {
+      const v = primaryCta.getAttribute(`data-salan-${k}`);
+      if (v) stickyLink.setAttribute(`data-salan-${k}`, v);
+    });
+    stickyLink.setAttribute('data-salan-location', 'sticky');
+    stickyLink.setAttribute('data-event-ticket', '');
+    stickyLink.textContent = { es: 'Entradas', en: 'Tickets', de: 'Tickets' }[lang] || 'Entradas';
+
+    bar.appendChild(meta);
+    bar.appendChild(stickyLink);
+    document.body.appendChild(bar);
+    document.body.classList.add('has-sticky-ticket');
+
+    let ctaInView = true;
+    let inputFocused = false;
+
+    const updateVisibility = () => {
+      const cookieBanner = document.getElementById('cookie-banner');
+      const cookieVisible = cookieBanner && getComputedStyle(cookieBanner).display !== 'none';
+      const show = !ctaInView && !cookieVisible && !inputFocused && window.scrollY > 180;
+      bar.classList.toggle('is-visible', !!show);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        ctaInView = entries[0]?.isIntersecting ?? true;
+        updateVisibility();
+      }, { threshold: 0.1 });
+      obs.observe(primaryCta);
+    }
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    document.addEventListener('focusin', (e) => {
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { inputFocused = true; updateVisibility(); }
+    });
+    document.addEventListener('focusout', () => { inputFocused = false; updateVisibility(); });
+    const cookieBanner = document.getElementById('cookie-banner');
+    if (cookieBanner && 'MutationObserver' in window) {
+      new MutationObserver(updateVisibility).observe(cookieBanner, { attributes: true, attributeFilter: ['style', 'class'] });
+    }
+  })();
 
 })();

@@ -1646,3 +1646,406 @@ article[data-event-id="womex-festival-2026"]:hover .concert-card-img img { trans
     display: block;
     margin-bottom: 5px;
 }
+
+/* =============================================
+   2026-12 UX / ACCESSIBILITY / MOBILE CONVERSION
+   ============================================= */
+::selection {
+  background: var(--gold);
+  color: #0a0a0a;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.info-value,
+.concert-card-price,
+.concert-card-date,
+.hero-stat-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  background: var(--gold);
+  color: #0a0a0a;
+  font-weight: 700;
+  font-size: .9rem;
+  padding: 12px 18px;
+  border-radius: 4px;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .65);
+  transition: top .15s ease;
+}
+.skip-to-content:focus {
+  top: 12px;
+}
+
+/* Hero CTA button (portada) */
+.hero-cta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.hero-cta-wrap .btn {
+  min-height: 48px;
+  font-size: .95rem;
+  padding: 12px 24px;
+}
+
+/* Agenda / Home island & city filters */
+.agenda-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  align-items: center;
+}
+.agenda-filter-btn {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 16px;
+  min-height: 40px;
+  font-family: 'Inter', sans-serif;
+  font-size: .85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.agenda-filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.agenda-filter-btn.active,
+.agenda-filter-btn[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0a0a0a;
+  font-weight: 700;
+}
+
+/* External seller hint below primary CTA */
+.cta-external-note {
+  margin: 6px 0 0;
+  font-size: .8rem;
+  color: #b0b0b0;
+  line-height: 1.4;
+}
+
+/* Sticky mobile buy bar */
+.sticky-ticket-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 88;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(17, 17, 17, .97);
+  border-top: 1px solid rgba(232, 196, 77, .45);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, .6);
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .22s cubic-bezier(.22, .68, 0, 1), opacity .2s ease;
+}
+.sticky-ticket-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.sticky-ticket-bar__meta {
+  min-width: 0;
+  flex: 1;
+}
+.sticky-ticket-bar__title {
+  display: block;
+  font-family: 'Oswald', sans-serif;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+.sticky-ticket-bar__price {
+  display: block;
+  font-size: .78rem;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.sticky-ticket-bar__cta {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: var(--gold);
+  color: #0a0a0a;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (min-width: 769px) {
+  .sticky-ticket-bar { display: none !important; }
+  .hero-container { padding: 96px 24px 28px; }
+}
+
+/* Tour city pills wrap cleanly on all viewports */
+.cities-nav {
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+  gap: 8px !important;
+}
+.city-pill {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .86rem;
+}
+
+/* Mobile homepage: agenda visible immediately */
+@media (max-width: 768px) {
+  .hero-container {
+    padding: 76px 18px 14px;
+    gap: 8px;
+  }
+  .hero-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .14em;
+    margin-bottom: 4px;
+  }
+  .hero-title {
+    font-size: clamp(1.75rem, 7vw, 2.3rem);
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .hero-subtitle {
+    font-size: .88rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .hero-cta-wrap {
+    order: 3;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .hero-cta-wrap .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-image {
+    display: none;
+  }
+  .hero-stats {
+    order: 5;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    gap: 16px;
+  }
+  .hero-stat-num { font-size: 1.25rem; }
+  .hero-stat-label { font-size: .68rem; }
+  .mobile-carousel-section { display: none !important; }
+  #proximos { padding-top: 16px; padding-bottom: 40px; }
+  #proximos .section-header { margin-bottom: 16px; }
+  .page-hero { padding: 84px 0 24px; }
+  .page-hero-title { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+
+  /* Mobile event pages: purchase header above the fold (360x740) */
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    padding: 76px 18px 28px;
+    gap: 20px;
+  }
+  .hero-grid > .content-card {
+    order: 1;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .hero-grid > .poster-card {
+    order: 2;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .poster-card img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 440px;
+  }
+  .content-card .eyebrow {
+    font-size: .74rem;
+    margin-bottom: 0;
+  }
+  .event-title {
+    font-size: clamp(1.65rem, 6.4vw, 2.25rem);
+    line-height: 1.08;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .event-guest,
+  .event-address {
+    font-size: .9rem;
+    margin-bottom: 2px;
+    line-height: 1.4;
+  }
+  .content-card > .event-desc {
+    order: 20;
+    margin: 4px 0 0;
+    font-size: .92rem;
+    line-height: 1.5;
+  }
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+    padding: 12px 14px;
+    margin-bottom: 4px;
+  }
+  .info-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .info-label {
+    font-size: .68rem;
+    margin-bottom: 2px;
+  }
+  .info-value {
+    font-size: .92rem;
+    line-height: 1.28;
+  }
+  .cta-group {
+    margin-top: 4px;
+    gap: 10px;
+    flex-direction: column;
+  }
+  .cta-group .btn {
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    font-size: .92rem;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body.has-sticky-ticket {
+    padding-bottom: 78px;
+  }
+}
+
+/* Mobile concert list: scannable row-per-date with >=44px tap targets */
+@media (max-width: 640px) {
+  .concerts-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .concert-card {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .concert-card-img {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 124px;
+  }
+  .concert-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .concert-card-badge {
+    display: none;
+  }
+  .concert-card-body {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .concert-card-date {
+    font-size: .78rem;
+    margin: 0;
+  }
+  .concert-card-title {
+    font-size: 1.05rem;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .concert-card-venue {
+    display: block;
+    font-size: .82rem;
+    color: #b5b5b5;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .concert-card-price {
+    font-size: .86rem;
+    color: var(--text);
+    font-weight: 600;
+    margin: 2px 0 0;
+  }
+  .concert-card-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .concert-card .concert-card-ticket {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: .88rem;
+    letter-spacing: .04em;
+    flex: 1 1 auto;
+  }
+  .concert-card .concert-card-info {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: .84rem;
+    letter-spacing: .03em;
+  }
+  .agenda-filters {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .agenda-filter-btn {
+    padding: 8px 12px;
+    font-size: .82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-ticket-bar,
+  .reveal {
+    transition: none !important;
+  }
+}
