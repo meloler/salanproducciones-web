@@ -711,9 +711,9 @@
     document.body.insertBefore(skip, document.body.firstChild);
   })();
 
-  /* --- Agenda & Homepage island/city filters --- */
+  /* --- Agenda page island/city filters (kept off homepage) --- */
   (function () {
-    const grid = document.getElementById('upcoming-grid') || document.getElementById('agenda-grid');
+    const grid = document.getElementById('agenda-grid');
     if (!grid || grid.previousElementSibling?.classList.contains('agenda-filters')) return;
     const filterDefs = [
       { key: 'all', label: { es: 'Todos', en: 'All', de: 'Alle' }[lang] || 'Todos', test: () => true },

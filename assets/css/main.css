@@ -1809,7 +1809,6 @@ article[data-event-id="womex-festival-2026"]:hover .concert-card-img img { trans
 }
 @media (min-width: 769px) {
   .sticky-ticket-bar { display: none !important; }
-  .hero-container { padding: 96px 24px 28px; }
 }
 
 /* Tour city pills wrap cleanly on all viewports */
@@ -1826,55 +1825,11 @@ article[data-event-id="womex-festival-2026"]:hover .concert-card-img img { trans
   font-size: .86rem;
 }
 
-/* Mobile homepage: agenda visible immediately */
+/* Mobile event pages: purchase header above the fold (360x740) */
 @media (max-width: 768px) {
-  .hero-container {
-    padding: 76px 18px 14px;
-    gap: 8px;
-  }
-  .hero-eyebrow {
-    font-size: .72rem;
-    letter-spacing: .14em;
-    margin-bottom: 4px;
-  }
-  .hero-title {
-    font-size: clamp(1.75rem, 7vw, 2.3rem);
-    line-height: 1.05;
-    margin-bottom: 6px;
-  }
-  .hero-subtitle {
-    font-size: .88rem;
-    line-height: 1.45;
-    margin-bottom: 10px;
-  }
-  .hero-cta-wrap {
-    order: 3;
-    width: 100%;
-    margin-bottom: 10px;
-  }
-  .hero-cta-wrap .btn {
-    width: 100%;
-    justify-content: center;
-  }
-  .hero-image {
-    display: none;
-  }
-  .hero-stats {
-    order: 5;
-    margin-top: 4px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    gap: 16px;
-  }
-  .hero-stat-num { font-size: 1.25rem; }
-  .hero-stat-label { font-size: .68rem; }
-  .mobile-carousel-section { display: none !important; }
-  #proximos { padding-top: 16px; padding-bottom: 40px; }
-  #proximos .section-header { margin-bottom: 16px; }
   .page-hero { padding: 84px 0 24px; }
   .page-hero-title { font-size: clamp(1.8rem, 7vw, 2.5rem); }
 
-  /* Mobile event pages: purchase header above the fold (360x740) */
   .hero-grid {
     display: flex;
     flex-direction: column;
@@ -1961,73 +1916,73 @@ article[data-event-id="womex-festival-2026"]:hover .concert-card-img img { trans
   }
 }
 
-/* Mobile concert list: scannable row-per-date with >=44px tap targets */
+/* Mobile agenda page: scannable row-per-date with >=44px tap targets (home keeps original layout) */
 @media (max-width: 640px) {
-  .concerts-grid {
+  #agenda-grid.concerts-grid {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  .concert-card {
+  #agenda-grid .concert-card {
     display: grid;
     grid-template-columns: 84px minmax(0, 1fr);
     align-items: stretch;
   }
-  .concert-card-img {
+  #agenda-grid .concert-card-img {
     aspect-ratio: auto;
     height: 100%;
     min-height: 124px;
   }
-  .concert-card-img img {
+  #agenda-grid .concert-card-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .concert-card-badge {
+  #agenda-grid .concert-card-badge {
     display: none;
   }
-  .concert-card-body {
+  #agenda-grid .concert-card-body {
     padding: 12px 14px;
     display: flex;
     flex-direction: column;
     gap: 4px;
     min-width: 0;
   }
-  .concert-card-date {
+  #agenda-grid .concert-card-date {
     font-size: .78rem;
     margin: 0;
   }
-  .concert-card-title {
+  #agenda-grid .concert-card-title {
     font-size: 1.05rem;
     line-height: 1.2;
     margin: 0;
   }
-  .concert-card-venue {
+  #agenda-grid .concert-card-venue {
     display: block;
     font-size: .82rem;
     color: #b5b5b5;
     line-height: 1.35;
     margin: 0;
   }
-  .concert-card-price {
+  #agenda-grid .concert-card-price {
     font-size: .86rem;
     color: var(--text);
     font-weight: 600;
     margin: 2px 0 0;
   }
-  .concert-card-actions {
+  #agenda-grid .concert-card-actions {
     margin-top: 8px;
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
   }
-  .concert-card .concert-card-ticket {
+  #agenda-grid .concert-card .concert-card-ticket {
     min-height: 44px;
     padding: 10px 14px;
     font-size: .88rem;
     letter-spacing: .04em;
     flex: 1 1 auto;
   }
-  .concert-card .concert-card-info {
+  #agenda-grid .concert-card .concert-card-info {
     min-height: 44px;
     padding: 10px 12px;
     font-size: .84rem;
