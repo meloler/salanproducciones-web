@@ -25,47 +25,21 @@
         if (d.body) d.body.insertBefore(ns, d.body.firstChild);
     }
 
-    function loadMetaPixel() {
-        if (window.fbq && window.fbq.loaded) {
-            window.fbq('track', 'PageView');
-            return;
-        }
-
-        var f = window;
-        var b = document;
-        var e = 'script';
-        var v = 'https://connect.facebook.net/en_US/fbevents.js';
-        var n, t, s;
-
-        if (f.fbq) return;
-        n = f.fbq = function () {
-            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = true;
-        n.version = '2.0';
-        n.queue = [];
-
-        t = b.createElement(e);
-        t.async = true;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-
-        f.fbq('init', META_PIXEL_ID);
-        f.fbq('track', 'PageView');
-    }
-
     function loadMarketingTags() {
+        // GTM-MMDNKZDQ loads GA4 and initializes Meta Pixel (single PageView).
+        // Avoid calling fbq('track', 'PageView') again locally to prevent duplicate PageViews.
         loadGTM();
-        loadMetaPixel();
     }
 
     var TICKET_PROVIDER_HOSTS = Object.freeze({
         'auditorioalfredokraus.es': 'auditorio_alfredo_kraus',
         'tickety.es': 'tickety',
+        'venta.tickety.es': 'tickety',
+        'tomaticket.es': 'tomaticket',
         'tureservaonline.es': 'tureservaonline',
+        'ticketandroll.com': 'ticketandroll',
+        'aclamclub.cat': 'aclam',
+        'culturalanzarote.sacatuentrada.es': 'cultura_lanzarote',
         'entradium.com': 'entradium',
         'entradas.babylonmadrid.com': 'babylon_madrid',
         'entradas.elteatroguiniguada.com': 'teatro_guiniguada'
@@ -84,6 +58,9 @@
     }
 
     function eventIdFor(link) {
+        var salanTagged = link.closest('[data-salan-ticket]');
+        if (salanTagged && salanTagged.dataset.salanTicket) return salanTagged.dataset.salanTicket;
+
         var tagged = link.closest('[data-analytics-event-id]');
         if (tagged && tagged.dataset.analyticsEventId) return tagged.dataset.analyticsEventId;
 
@@ -125,8 +102,12 @@
     }
 
     function buttonLocationFor(link) {
+        var salanLoc = link.closest('[data-salan-location]');
+        if (salanLoc && salanLoc.dataset.salanLocation) return salanLoc.dataset.salanLocation;
+
         var tagged = link.closest('[data-analytics-location]');
         if (tagged && tagged.dataset.analyticsLocation) return tagged.dataset.analyticsLocation;
+        if (link.closest('.sticky-ticket-bar')) return 'sticky';
         if (link.closest('.concert-card, .carousel-item')) return 'concert_card';
         if (link.closest('.tour-sticky')) return 'tour_sticky';
         if (link.closest('.tour-selector')) return 'tour_selector';
