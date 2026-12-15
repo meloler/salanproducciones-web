@@ -39,8 +39,9 @@
       if (Array.isArray(window.dataLayer)) window.dataLayer.push(payload);
     } catch (_) { /* Measurement must not affect navigation. */ }
   }
-  window.addEventListener('click', track);
-  window.addEventListener('auxclick', track);
+  // Register on document before async GTM link-click listeners so "Wait for Tags" preventDefault() on same-tab links does not drop the signal.
+  document.addEventListener('click', track);
+  document.addEventListener('auxclick', track);
   // If tags are already loaded, reload after saving a rejection so they cannot keep running on this document.
   document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('ck-accept-necessary')?.addEventListener('click', function () {
