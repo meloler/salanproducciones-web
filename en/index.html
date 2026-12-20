@@ -67,7 +67,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"></noscript>
-    <link rel="stylesheet" href="/assets/css/main.css?v=20261220-promo">
+    <link rel="stylesheet" href="/assets/css/main.css?v=20261220-modal">
   <style>
   /* ── Carrusel Mobile ── */
   .mobile-carousel-section {
@@ -529,7 +529,7 @@
 
 <script src="/assets/js/ticket-measurement.js?v=20261213" defer></script>
 <script src="/assets/js/cookies.js?v=20261215-meta" defer></script>
-<script src="/assets/js/main.js?v=20261215-home" defer></script>
+<script src="/assets/js/main.js?v=20261220-modal" defer></script>
 <script>
 (function() {
   window.initSalanCarousel = function() {
@@ -667,21 +667,23 @@
 })();
 </script>
 
-<aside id="poseidon-home-promo" class="poseidon-promo-toast" role="region" aria-label="Poseidón Rock Fest 2027 announcement" hidden>
-  <a class="poseidon-promo-thumb" href="/en/concerts/2027/poseidon-rock-fest-telde-12-06-2027/" aria-label="View Poseidón Rock Fest 2027 details">
-    <img src="/conciertos/2027/poseidon-rock-fest-telde-12-06-2027/poster-danko-tyketto-320.webp" alt="Poseidón Rock Fest 2027 poster featuring Danko Jones and Tyketto" width="320" height="400" loading="lazy" decoding="async">
-  </a>
-  <div class="poseidon-promo-body">
-    <p class="poseidon-promo-kicker">New announcement · 2027</p>
-    <p class="poseidon-promo-title">Poseidón Rock Fest 2027</p>
-    <p class="poseidon-promo-text">Danko Jones &amp; Tyketto · 12 Jun · Telde. Early tickets (€38.15) until 10 Jan.</p>
-    <div class="poseidon-promo-actions">
-      <a class="poseidon-promo-cta" href="https://tickety.es/event/poseidon-rock-fest-2027?utm_source=home_popup&amp;utm_medium=web&amp;utm_campaign=poseidon-rock-fest-telde-12-06-2027" target="_blank" rel="noopener" data-analytics-event-id="poseidon-rock-fest-telde-12-06-2027" data-analytics-city="Telde" data-analytics-location="home_promo" data-salan-ticket="poseidon-rock-fest-telde-12-06-2027" data-salan-date="2027-06-12" data-salan-artist="Danko Jones · Tyketto" data-salan-city="Telde" data-salan-location="home_promo">Buy tickets</a>
-      <a class="poseidon-promo-link" href="/en/concerts/2027/poseidon-rock-fest-telde-12-06-2027/">+ info</a>
+<div id="poseidon-home-promo" class="poseidon-promo-backdrop" role="dialog" aria-modal="true" aria-labelledby="poseidon-promo-heading" hidden>
+  <div class="poseidon-promo-modal">
+    <button type="button" class="poseidon-promo-close" aria-label="Close notice">Close <span aria-hidden="true">×</span></button>
+    <a class="poseidon-promo-thumb" href="/en/concerts/2027/poseidon-rock-fest-telde-12-06-2027/" aria-label="View Poseidón Rock Fest 2027 details">
+      <img src="/conciertos/2027/poseidon-rock-fest-telde-12-06-2027/poster-danko-tyketto-480.webp" alt="Poseidón Rock Fest 2027 poster featuring Danko Jones and Tyketto" width="480" height="600" loading="lazy" decoding="async">
+    </a>
+    <div class="poseidon-promo-body">
+      <p class="poseidon-promo-kicker">New announcement · 2027</p>
+      <p class="poseidon-promo-title" id="poseidon-promo-heading">Poseidón Rock Fest 2027</p>
+      <p class="poseidon-promo-text">Danko Jones &amp; Tyketto on 12 June at Auditorio Parque San Juan, Telde. Early tickets (€38.15) until 10 January.</p>
+      <div class="poseidon-promo-actions">
+        <a class="poseidon-promo-cta" href="https://tickety.es/event/poseidon-rock-fest-2027?utm_source=home_popup&amp;utm_medium=web&amp;utm_campaign=poseidon-rock-fest-telde-12-06-2027" target="_blank" rel="noopener" data-analytics-event-id="poseidon-rock-fest-telde-12-06-2027" data-analytics-city="Telde" data-analytics-location="home_promo" data-salan-ticket="poseidon-rock-fest-telde-12-06-2027" data-salan-date="2027-06-12" data-salan-artist="Danko Jones · Tyketto" data-salan-city="Telde" data-salan-location="home_promo">Buy tickets</a>
+        <a class="poseidon-promo-link" href="/en/concerts/2027/poseidon-rock-fest-telde-12-06-2027/">Line-up &amp; details →</a>
+      </div>
     </div>
   </div>
-  <button type="button" class="poseidon-promo-close" aria-label="Close notice">×</button>
-</aside>
+</div>
 <script>
 (function () {
   var el = document.getElementById('poseidon-home-promo');
@@ -701,19 +703,20 @@
     try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
   }
   el.querySelector('.poseidon-promo-close').addEventListener('click', close);
+  el.addEventListener('click', function (e) { if (e.target === el) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) close(); });
   function schedule() {
     var ck = document.getElementById('cookie-banner');
     if (ck && window.getComputedStyle(ck).display !== 'none') {
       ['ck-accept-all', 'ck-accept-necessary'].forEach(function (id) {
         var btn = document.getElementById(id);
-        if (btn) btn.addEventListener('click', function () { setTimeout(show, 600); }, { once: true });
+        if (btn) btn.addEventListener('click', function () { setTimeout(show, 450); }, { once: true });
       });
       return;
     }
     show();
   }
-  setTimeout(schedule, 1500);
+  setTimeout(schedule, 900);
 })();
 </script>
 </body>

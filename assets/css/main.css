@@ -1998,91 +1998,103 @@ article[data-event-id="womex-festival-2026"]:hover .concert-card-img img { trans
   }
 }
 
-/* Non-intrusive floating promo card (Poseidón 2027) */
-.poseidon-promo-toast {
+/* Centered promo modal (Poseidón 2027) */
+.poseidon-promo-backdrop {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 450;
-  width: min(392px, calc(100vw - 28px));
-  background: linear-gradient(145deg, #1d0e0e 0%, #121212 100%);
-  border: 1px solid #4c2e28;
-  border-left: 3px solid var(--gold, #e8c44d);
-  border-radius: 10px;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .72);
-  padding: 14px 36px 14px 14px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(0, 0, 0, .74);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity .28s ease, transform .28s ease;
+  transition: opacity .24s ease;
 }
-.poseidon-promo-toast[hidden] {
+.poseidon-promo-backdrop[hidden] {
   display: none !important;
 }
-.poseidon-promo-toast.is-visible {
+.poseidon-promo-backdrop.is-visible {
   opacity: 1;
-  transform: translateY(0);
+}
+.poseidon-promo-modal {
+  position: relative;
+  width: min(580px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: linear-gradient(155deg, #210d0d 0%, #111111 65%);
+  border: 1px solid #6b3c32;
+  border-top: 3px solid var(--gold, #e8c44d);
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .85);
+  padding: 52px 24px 24px;
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  transform: translateY(10px) scale(.98);
+  transition: transform .24s ease;
+}
+.poseidon-promo-backdrop.is-visible .poseidon-promo-modal {
+  transform: translateY(0) scale(1);
 }
 .poseidon-promo-thumb {
-  flex: 0 0 74px;
   display: block;
-  border-radius: 5px;
+  border-radius: 6px;
   overflow: hidden;
-  border: 1px solid #63342c;
+  border: 1px solid #6b3c32;
   background: #1a0808;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .55);
 }
 .poseidon-promo-thumb img {
   display: block;
-  width: 74px;
+  width: 100%;
   height: auto;
 }
 .poseidon-promo-body {
   min-width: 0;
-  flex: 1 1 auto;
 }
 .poseidon-promo-kicker {
-  margin: 0 0 3px;
-  font-size: .66rem;
+  margin: 0 0 6px;
+  font-size: .72rem;
   font-weight: 700;
-  letter-spacing: .14em;
+  letter-spacing: .15em;
   text-transform: uppercase;
   color: var(--gold, #e8c44d);
 }
 .poseidon-promo-title {
-  margin: 0 0 4px;
+  margin: 0 0 10px;
   font-family: 'Oswald', sans-serif;
-  font-size: 1.12rem;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
   font-weight: 600;
   letter-spacing: .02em;
   text-transform: uppercase;
-  line-height: 1.15;
+  line-height: 1.1;
   color: #fff;
 }
 .poseidon-promo-text {
-  margin: 0 0 10px;
-  font-size: .8rem;
-  line-height: 1.4;
-  color: #d6cac2;
+  margin: 0 0 16px;
+  font-size: .9rem;
+  line-height: 1.55;
+  color: #dfd3cb;
 }
 .poseidon-promo-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 10px 14px;
   flex-wrap: wrap;
 }
 .poseidon-promo-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 7px 14px;
-  border-radius: 4px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 5px;
   background: var(--gold, #e8c44d);
   color: #140c08;
   font-family: 'Oswald', sans-serif;
-  font-size: .8rem;
+  font-size: .88rem;
   font-weight: 700;
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -2096,64 +2108,73 @@ article[data-event-id="womex-festival-2026"]:hover .concert-card-img img { trans
 .poseidon-promo-link {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  font-size: .8rem;
+  min-height: 44px;
+  font-size: .86rem;
   font-weight: 600;
   color: var(--gold, #e8c44d);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 .poseidon-promo-close {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: #b7a8a0;
-  font-size: 1.2rem;
+  top: 10px;
+  right: 12px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .42);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: .8rem;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .18s, border-color .18s, color .18s;
+}
+.poseidon-promo-close span {
+  font-size: 1.15rem;
+  line-height: 1;
 }
 .poseidon-promo-close:hover {
-  background: rgba(255, 255, 255, .08);
-  color: #fff;
+  background: var(--gold, #e8c44d);
+  border-color: var(--gold, #e8c44d);
+  color: #111;
 }
-.poseidon-promo-toast :is(a, button):focus-visible {
+.poseidon-promo-backdrop :is(a, button):focus-visible {
   outline: 2px solid var(--gold, #e8c44d);
   outline-offset: 2px;
 }
-@media (max-width: 540px) {
-  .poseidon-promo-toast {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    width: auto;
-    padding: 12px 34px 12px 12px;
-    gap: 12px;
+@media (max-width: 560px) {
+  .poseidon-promo-modal {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 50px 18px 20px;
+    gap: 14px;
+    text-align: center;
   }
   .poseidon-promo-thumb {
-    flex-basis: 58px;
-  }
-  .poseidon-promo-thumb img {
-    width: 58px;
-  }
-  .poseidon-promo-title {
-    font-size: 1.02rem;
+    width: 150px;
+    margin-inline: auto;
   }
   .poseidon-promo-text {
-    font-size: .77rem;
-    margin-bottom: 8px;
+    font-size: .86rem;
+    margin-bottom: 14px;
+  }
+  .poseidon-promo-actions {
+    justify-content: center;
+  }
+  .poseidon-promo-cta {
+    width: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sticky-ticket-bar,
-  .poseidon-promo-toast,
+  .poseidon-promo-backdrop,
+  .poseidon-promo-modal,
   .reveal {
     transition: none !important;
   }

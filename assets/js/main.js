@@ -362,6 +362,7 @@
   /* --- Newsletter popup --- */
   (function () {
     if (/^\/(?:conciertos|en\/concerts|de\/konzerte)\//.test(location.pathname)) return;
+    if (document.getElementById('poseidon-home-promo')) return;
     var DISMISSED_KEY = 'nl-dismissed';
     var SUBSCRIBED_KEY = 'nl-subscribed';
     var LOOPS_ACTION = 'https://app.loops.so/api/newsletter-form/cmb7ofbqv5jgi0y0ipx3q1au0';
