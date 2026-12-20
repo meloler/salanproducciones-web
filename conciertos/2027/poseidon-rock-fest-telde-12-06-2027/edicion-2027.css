@@ -96,8 +96,8 @@
   line-height: 1.7;
 }
 .festival-section--alt {
-  background: #140e0e;
-  border-block: 1px solid #2b1d1b;
+  background: transparent;
+  border-block: 0;
 }
 .festival-archive-banner {
   margin: 0 0 28px;
