@@ -2003,7 +2003,7 @@ article[data-event-id="womex-festival-2026"]:hover .concert-card-img img { trans
   position: fixed;
   right: 20px;
   bottom: 20px;
-  z-index: 9990;
+  z-index: 450;
   width: min(392px, calc(100vw - 28px));
   background: linear-gradient(145deg, #1d0e0e 0%, #121212 100%);
   border: 1px solid #4c2e28;
