@@ -31,6 +31,11 @@
       "permanent": true
     },
     {
+      "source": "/proyectosculturales/poseidon-rock-fest{/}?",
+      "destination": "/conciertos/2027/poseidon-rock-fest-telde-12-06-2027/",
+      "permanent": true
+    },
+    {
       "source": "/acantha-lang-junio-gira-e{/}?",
       "destination": "/conciertos/2026/acantha-lang-junio-gira-e-04-06-2026/",
       "permanent": true
